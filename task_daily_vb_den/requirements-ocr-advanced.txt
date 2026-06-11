@@ -1,0 +1,17 @@
+-r requirements-ocr.txt
+
+# Advanced OCR tier: PaddleOCR 3.x
+# PaddlePaddle must be installed before paddleocr.
+# setup.bat ocr-setup-advanced handles this automatically.
+#
+# Manual CPU:  .venv\Scripts\pip install paddlepaddle
+# Manual GPU:  .venv\Scripts\pip install paddlepaddle-gpu
+#              (see https://www.paddlepaddle.org.cn/install/quick for CUDA matrix)
+#
+paddlepaddle>=3.0,<4
+paddleocr>=3.0,<4
+
+# marker-pdf is optional and intentionally excluded from the default advanced OCR
+# profile because its dependency tree is much heavier and can break first-run
+# PaddleOCR setup on clean Windows machines. Install it separately only when
+# structured PDF -> Markdown recovery is explicitly needed.

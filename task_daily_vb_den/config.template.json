@@ -1,0 +1,48 @@
+{
+  "stc_portal": {
+    "url": "https://qlvb.tphcm.gov.vn/qlvbdh/main",
+    "portal_profiles": [
+      {
+        "name": "Portal 1",
+        "url": "https://qlvb.tphcm.gov.vn/qlvbdh/main",
+        "username": "",
+        "password": ""
+      },
+      {
+        "name": "Portal 2",
+        "url": "https://qlvb.tphcm.gov.vn/qlvbdh/main",
+        "username": "",
+        "password": ""
+      }
+    ]
+  },
+  "download_manager": {
+    "output_root": "",
+    "storage_root": "",
+    "download_dir": "",
+    "excel_dir": "",
+    "task_log_dir": "",
+    "checkpoint_file": "checkpoint.json"
+  },
+  "cloud_sync": {
+    "enabled": false,
+    "post_excel_save_delay_sec": 1.5,
+    "post_download_move_delay_sec": 0.1,
+    "post_manifest_write_delay_sec": 0.1,
+    "verify_timeout_sec": 10.0,
+    "poll_interval_sec": 0.5,
+    "stable_checks": 1
+  },
+  "excel_export": {
+    "output_dir": ""
+  },
+  "browser": {
+    "headless": false,
+    "auto_minimize_window": true,
+    "executable_path": ""
+  },
+  "self_healing": {
+    "max_browser_restarts": 3,
+    "restart_delay_sec": 30
+  }
+}

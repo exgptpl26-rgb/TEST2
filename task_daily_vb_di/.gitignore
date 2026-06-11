@@ -1,0 +1,35 @@
+# Secrets / local credentials
+config.secrets.json
+config.from_running_project.json
+
+# Local Python runtime
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local browser/runtime caches
+.browser_state/
+.ms-playwright/
+.tmp/
+.checkpoint_shadow/
+runtime/
+portable_build/
+portable_manifest.json
+
+# Generated outputs / checkpoints
+processed/
+logs/
+checkpoint_vb_di.json
+checkpoint_vb_di.json.bak
+*.log
+
+# Local operator state
+stable_point/
+backup/VAN_BAN_DI/manual_snapshots/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

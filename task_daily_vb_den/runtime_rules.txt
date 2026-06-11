@@ -1,0 +1,239 @@
+{
+  // RUNTIME RULES - FILE NAY DUNG DE TUY CHINH NHANH MA KHONG SUA CODE LOI
+  //
+  // HUONG DAN AN TOAN:
+  // 1. Chi sua gia tri ben phai dau :
+  // 2. Giu nguyen cap ngoac nhon {Token} neu muon bot tu thay gia tri dong
+  // 3. KHONG dung ky tu cam cua Windows trong ten file: < > : " / \ | ? *
+  // 4. KHONG them dau phay o phan tu cuoi cung cua object
+  // 5. Neu file bi loi format JSONC, bot se fallback ve default an toan
+  //
+  // COMMAND / EDIT GUIDE LINE:
+  // - Chuoi text/path/template phai nam trong dau kep: "DS ho so can xu ly"
+  // - Token dong phai nam trong ngoac nhon va van o trong dau kep: "VBDEN_{YearYY}"
+  // - Neu khong muon dung gia tri nao, de chuoi rong: ""
+  // - So thi KHONG dat dau kep: "data_font_size": 9
+  // - true/false thi viet chu thuong va KHONG dat dau kep: "stop_when_sorted_older": true
+  // - Danh sach thi dung ngoac vuong: "allowed_window_days": [3, 5, 7, 15, 30]
+  // - Mau sac dung HEX 6 ky tu trong dau kep: "mapped_border": "000000"
+  // - Duong dan Windows nen dung dau / hoac viet \\ thanh \\\\: "D:/STC/VBSTC_PORTAL"
+  // - Moi dong trong object can dau phay, tru dong cuoi cung cua object thi KHONG co dau phay.
+  //
+  // VI DU SUA NHANH:
+  // - Doi thu muc Excel/log: "excel_log_folder_template": "DS ho so can xu ly"
+  // - Doi thu muc download: "download_root_folder_template": "VBDEN_{YearYY}"
+  // - Bo tang nam 2026: "legacy_year_folder_template": ""
+  // - Bat/tat skip trung: "skip_scrape_when_signature_exists_in_master_excel": true
+  // - Doi ngay moc filter: "anchor_date": "2026-05-02" hoac "anchor_date": "today"
+  //
+  // TOKEN HO TRO CHO TEN FILE / THU MUC:
+  // {TodayDDMMYY}    -> 29.04.26
+  // {TodayYYYYMMDD} -> 2026-04-29
+  // {YearYYYY}      -> 2026
+  // {YearYY}        -> 26
+  // {PortalSlug}    -> portal_moi_stc
+  // {PortalName}    -> Portal Moi-stc
+  // {TaskSlug}      -> vb_den_cho_xu_ly
+  // {RecordID}      -> 26.4.29.VBDEN
+  // {SoDen}         -> so den da duoc lam sach cho ten file
+  // {Symbol}        -> ky hieu da duoc lam sach
+  // {TrimmedTitle}  -> trich yeu da rut gon
+  // {FileTitle}     -> trich yeu rut gon rieng cho ten file
+  // {Agency}        -> co quan ban hanh da duoc lam sach (dung cho ten file canonical)
+  // {AgencyAbbr}    -> viet tat co quan ban hanh
+  // {DayMonth}      -> dd.mm lay tu Ngay den, fallback Record_ID neu thieu
+  // {Form}          -> hinh thuc van ban
+  //
+  // GOI Y:
+  // - discovery_glob chi nen match file Excel cua task nay, tranh quet nham file khac
+  // - file_template khong can them extension; bot tu giu .pdf/.zip/.rar thuc te
+  // - true = bat skip, false = tat skip de bot van di tiep item trung
+
+  "excel_output": {
+    // TEN FILE EXCEL:
+    // - Cac truong *_template la chuoi nen phai dat trong dau kep.
+    // - Co the chen token nhu {TodayDDMMYY}, {PortalFlowLabel}; giu nguyen ngoac nhon.
+    // - base_name_max_len la so nen khong dat dau kep.
+    "base_name_template": "{TodayDDMMYY}.vb den cho xu ly",
+    "collision_suffix_template": "_({index})",
+    "discovery_glob": "*vb den cho xu ly*.xlsx",
+    "base_name_max_len": 80
+  },
+
+  "output_layout": {
+    // CAU TRUC THU MUC DUOI NEW_PORTAL / OLD_PORTAL:
+    // - output_root_path: de "" neu muon dung config.json/popup hien tai. Neu muon khoa output vao mot duong dan co dinh, dien duong dan day du vao day.
+    // - excel_log_folder_template: noi gom file Excel + log sau khi scrape/export.
+    // - download_root_folder_template: root chua PDF/file download, ben trong van chia theo co quan/ho so nhu logic hien tai.
+    // - legacy_year_folder_template: de "" de bo tang 2026. Neu sau nay muon quay lai NEW_PORTAL/2026/VBDEN_26, dat "{YearYYYY}".
+    // - Report task excel duoc sinh rieng o thu muc sibling: "Report task VB den_{YearYY}" (cung cap voi "DS ho so can xu ly").
+    // - Moi lan xuat se sinh them guide:
+    //   + <excel_base>_source_structure_guide.txt (main + report)
+    //   + <excel_base>_guide.txt (report config)
+    //   + <excel_base>_template_basel_worldbank.txt (template tham chieu chuan quoc te)
+    //   + <excel_base>_customization_guide.txt (huong dan add/delete source, metric, matrix, chart)
+    //   + <excel_base>_infographic.json/.svg + <excel_base>_presentation_outline.md (phuc vu bao cao/thuyet trinh)
+    // Doi ten folder o day khong lam thay doi ban chat code; bot se render token va tao folder moi.
+    "output_root_path": "",
+    "excel_log_folder_template": "DS ho so can xu ly",
+    "download_root_folder_template": "VBDEN_{YearYY}",
+    "legacy_year_folder_template": ""
+  },
+
+  "processed_sheet_logic": {
+    // strict_processed_only = true:
+    // - CHI chuyen sang sheet VB_da_xu_ly khi co dau hieu xu ly nghiep vu that
+    //   (ly do ket thuc, Tra lai VB, Chuyen xu ly).
+    // allow_missing_move = true:
+    // - Cho phep chuyen sang VB_da_xu_ly neu ho so bien mat khoi portal lien tiep N lan scrape.
+    // - Co che nay chi co hieu luc khi strict_processed_only = false.
+    "strict_processed_only": true,
+    "allow_missing_move": false,
+    "missing_move_threshold_runs": 3
+  },
+
+  "excel_format": {
+    // FORMAT EXCEL TU DONG:
+    // - baseline_column la cot dung lam moc tinh chieu cao row. Mac dinh la "trich yeu".
+    // - Bot ton trong width/format user da sua, nhung van tinh lai row height de tranh mat chu.
+    // - Doi cac gia tri duoi day neu muon chu nho/lon hon hoac row thoang/chat hon.
+    "baseline_column": "trích yếu",
+    "data_font_size": 9,
+    "header_font_size": 10,
+    "tracelog_font_size": 9,
+    "van_ban_tra_loi_font_size": 7,
+    "van_ban_tra_loi_column_width": 20,
+    "van_ban_tra_loi_preview_limit": 16,
+    "van_ban_tra_loi_comment_min_length": 12,
+    "van_ban_tra_loi_comment_width": 300,
+    "van_ban_tra_loi_comment_height": 120,
+    "min_row_height": 18,
+    "max_row_height": 120,
+    "row_height_per_line": 13.5,
+    "row_extra_padding": 4,
+    "baseline_chars_per_width_unit": 1.12,
+    // Cac cot phu duoc tinh them khi autofit row. De [] de tracelog khong keo cao dong; doc full bang comment khi hover.
+    "row_autofit_extra_columns": [],
+    "autofit_rows_after_user_format": true,
+    "preserve_user_column_widths": true,
+    // STT khong quan trong nen de sat; tracelog/file download de rong de nguoi dung de thao tac.
+    "stt_auto_fit_tight": true,
+    "stt_min_width": 4,
+    "stt_max_width": 7,
+    "tracelog_column_width": 18,
+    "download_column_width": 26,
+    // COMMENT/TEXT DISPLAY MODE FOR LONG USER INPUT CELLS:
+    // - comment_min_length: neu do dai text >= nguong nay thi co the compact + comment (voi mode=comment).
+    // - comment_author: ten tac gia comment hien trong Excel.
+    // - comment_mode_by_column:
+    //   + "text"           => giu text trong o, KHONG tao comment.
+    //   + "comment"        => neu text dai hon nguong thi compact + dua full text vao comment.
+    //   + "comment_always" => luon dua full text vao comment (khi co text).
+    // Ten cot nen dung khong dau de de sua:
+    //   tracelog, ly do ket thuc van ban, chuyen xu ly, van ban tra loi
+    "comment_min_length": 28,
+    "comment_author": "HermesAI",
+    "comment_mode_by_column": {
+      "tracelog": "comment",
+      "ly do ket thuc van ban": "comment",
+      "chuyen xu ly": "comment",
+      "van ban tra loi": "comment_always"
+    }
+  },
+
+  "excel_colors": {
+    // MAU SAC EXCEL / REPORT:
+    // Dung ma HEX 6 ky tu, co the co hoac khong co dau #.
+    // Cac mau nay chi anh huong file Excel tool sinh ra, khong doi logic scrape.
+    "deadline_red_fill": "F8CBAD",
+    "deadline_light_fill": "E7E6E6",
+    "deadline_black_fill": "D9EAD3",
+    "mapped_border": "000000",
+    "soft_border": "D9D9D9",
+    "duplicate_fill": "FFF2CC",
+    "summary_title_fill": "1F4E78",
+    "summary_metric_fill": "D9EAF7",
+    "summary_title_font": "FFFFFF",
+    "summary_metric_font": "1F1F1F",
+    "report_header_fill": "1B3A4B",
+    "report_title_fill": "0F2533",
+    "report_sub_fill": "DDEBF7",
+    "report_filter_fill": "E2F0D9",
+    "report_light_fill": "F8FBFC",
+    "report_card_fill": "F4F7FA",
+    "report_accent_fill": "D9EAD3",
+    "report_border": "D9D9D9",
+    "report_title_font": "FFFFFF",
+    "report_header_font": "FFFFFF",
+    "report_data_font": "1F1F1F",
+    "report_note_font": "666666",
+    "report_card_label_font": "666666",
+    "report_card_value_font": "1B3A4B"
+  },
+
+  "download_naming": {
+    // TEN THU MUC / FILE DOWNLOAD:
+    // - folder_template va file_template la chuoi template trong dau kep.
+    // - KHONG them .pdf/.zip vao file_template; bot tu giu extension that.
+    // - Cac gia tri *_max_len va *_max_words la so, khong dat dau kep.
+    // - Ten file canonical mac dinh: so ky hieu_noi_dung_trich_yeu.
+    // - agency_folder_max_len: do dai folder ten day du co quan.
+    // - compact_folder_max_len / compact_file_max_len / compact_symbol_max_len:
+    //   gioi han cho che do short path fallback tren OneDrive/Windows.
+    // - ultra_compact_root_name: thu muc cuoi cung khi path van qua dai sau compact lan 1.
+    "folder_template": "{Symbol}_{SoDen}_{DayMonth}",
+    "file_template": "{Symbol}_{FileTitle}",
+    "folder_max_len": 70,
+    "file_max_len": 220,
+    "trimmed_title_max_words": 5,
+    "trimmed_title_max_len": 35,
+    "file_title_max_words": 16,
+    "file_title_max_len": 140,
+    "symbol_max_len": 80,
+    "so_den_max_len": 12,
+    "agency_file_max_len": 100,
+    "agency_folder_max_len": 80,
+    "compact_folder_max_len": 36,
+    "compact_file_max_len": 24,
+    "compact_symbol_max_len": 26,
+    "ultra_compact_root_name": "__short"
+  },
+
+  "date_scope": {
+    // DATE SCOPE TEMPLATE:
+    // anchor_date la ngay moc de tinh lui theo cot Ngay den tren portal.
+    // Format khuyen nghi: YYYY-MM-DD. Co the de "today" neu muon lay ngay hien tai.
+    // default_window_days = 0 nghia la mac dinh quet het va download het.
+    // Khi chay bot, popup sau buoc chon portal se cho chon: 0, 3, 5, 7, 15, 30.
+    // Vi du anchor_date=2026-04-30 va chon 3 ngay => lay 2026-04-28 den 2026-04-30.
+    // Neu muon default lan sau la 7 ngay, doi default_window_days thanh 7.
+    // CLI test nhanh: --date-scope-days=3 --date-anchor=2026-04-30.
+    "anchor_date": "today",
+    "default_window_days": 0,
+    "allowed_window_days": [3, 5, 7, 15, 30],
+    "sort_ngay_den_desc": true,
+    "stop_when_sorted_older": true
+  },
+
+  "skip_logic": {
+    // LOGIC SKIP/TRUNG/TAI LAI:
+    // - true = bat rule skip, false = tat rule skip.
+    // - Gia tri true/false khong dat trong dau kep.
+    // - Neu user xoa tracelog/file download trong Excel, bot se xem nhu can tai lai file.
+    "skip_download_when_user_unchecked": true,
+    "skip_download_when_processed_id_exists": true,
+    "skip_download_when_master_excel_marks_downloaded": true,
+    "skip_scrape_when_signature_exists_in_master_excel": true,
+    "skip_scrape_when_signature_exists_in_current_session": true,
+    "skip_scrape_when_same_so_den_and_symbol_exists_in_current_session": true
+  },
+
+  "download_scope_override": {
+    // TEST HUONG DOWNLOAD HEP:
+    // - forced_record_ids: ep dua dung Record ID vao queue download, ngay ca khi scrape hien tai bi lech scope.
+    // - forced_symbols: fallback neu can ep theo ky hieu.
+    // - De [] khi chay binh thuong.
+    "forced_record_ids": [],
+    "forced_symbols": []
+  }
+}

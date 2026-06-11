@@ -1,0 +1,12 @@
+-r requirements-pdf.txt
+
+# ── OCR tier: low-cost OCR and layer repair ──────────────────────────────────
+# pytesseract: Python bridge to Tesseract binary (install Tesseract via SETUP_OCR_SYSTEM.bat)
+pytesseract>=0.3.13,<0.4
+
+# ocrmypdf: adds searchable text layer to scanned PDFs, then re-parse with PyMuPDF
+# Requires Tesseract + Ghostscript system binaries (auto-installed by SETUP_OCR_SYSTEM.bat)
+ocrmypdf>=17.4,<18
+
+# NOTE: docling removed — its dependency pylatexenc<3.0 no longer exists on PyPI.
+# Alternatives already installed: pymupdf4llm, pdfplumber, markitdown (from pdf profile)

@@ -1,0 +1,35 @@
+{
+  "stc_portal": {
+    "url": "https://qlvb.tphcm.gov.vn/qlvbdh/main",
+    "username": "",
+    "password": ""
+  },
+  "scrape": {
+    "output_root": "",
+    "excel_dir": "",
+    "task_log_dir": "",
+    "checkpoint_file": "checkpoint_vb_di.json",
+    "output_root_folder_template": "VBDI_{YearYY}",
+    "date_scope_days": 15,
+    "max_pages": 0,
+    "rows_per_page": 50,
+    "resume_checkpoint": false,
+    "force_rescrape": false
+  },
+  "cloud_sync": {
+    "enabled": false,
+    "post_excel_save_delay_sec": 1.5,
+    "post_manifest_write_delay_sec": 0.1,
+    "verify_timeout_sec": 10.0,
+    "poll_interval_sec": 0.5,
+    "stable_checks": 1
+  },
+  "excel_export": {
+    "output_dir": ""
+  },
+  "browser": {
+    "headless": false,
+    "auto_minimize_window": true,
+    "executable_path": ""
+  }
+}

@@ -1,0 +1,68 @@
+# Public-safe Git ignore for task_daily_vb_den
+# Goal: keep source, docs, templates, and launchers; ignore machine-local runtime,
+# secrets, browser sessions, logs, outputs, checkpoints, and operator artifacts.
+
+# Python / caches
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.tmp/
+.checkpoint_shadow/
+defusedxml/
+
+# Machine-local runtime
+.venv/
+.ms-playwright/
+machine_runtime_manifest.json
+machine_runtime_manifest-*.json
+
+# Browser sessions / cookies / localStorage
+.browser_state/
+
+# Private config / secrets
+config.private.json
+config.from_running_project.json
+.env
+.env.*
+*.secret.json
+
+# Build / package artifacts
+portable_build/
+wheelhouse/
+
+# Logs / runtime locks / diagnostics
+logs/
+launchers/launch_project.log
+headroom_proxy.log
+
+# AI context / handoff runtime artifacts
+.headroom/
+HANDOFF_LATEST-*.md
+
+# Runtime state / telemetry / local choices
+checkpoint.json
+checkpoint.json.bak
+checkpoint_new_portal.json
+checkpoint_new_portal*.bak
+checkpoint_new_portal-*.json
+global_output_path.txt
+adaptive_timing.json
+adaptive_timing-*.json
+behavior_events.csv
+behavior_events-*.csv
+behavior_telemetry.json
+behavior_telemetry-*.json
+
+# Output / processed user data
+outputs/
+processed/
+
+# Local backup snapshots and historical bundles
+backup/
+stable_point/
+
+# Office / temporary file noise
+~$*.xlsx
+~$*.xlsm
+Thumbs.db
+Desktop.ini
