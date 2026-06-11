@@ -1,0 +1,44 @@
+﻿# Secrets
+config.private.json
+.env
+
+# Nested repos
+public_repo_sanitized/
+*/public_repo_sanitized/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Runtime / data
+*.csv
+*.sqlite
+*.db
+logs/
+outputs/
+.checkpoint_shadow/
+.tmp/
+.ms-playwright/
+.headroom/
+.browser_state/
+backup/
+processed/
+stable_point/
+adaptive_timing*.json
+checkpoint*.json
+checkpoint*.bak
+behavior_events*.csv
+behavior_telemetry*.json
+HANDOFF_LATEST*.md
+machine_runtime_manifest*.json
+config.json
+config.private.template.json
+global_output_path.txt
+
+# Windows
+Thumbs.db
+desktop.ini
